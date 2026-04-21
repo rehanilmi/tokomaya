@@ -24,9 +24,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::resource('users', UserController::class);
     Route::resource('categories', CategoryController::class);
+    Route::post('/products/import', [ProductController::class, 'import']);
+    Route::get('/products/export', [ProductController::class, 'export']);
+    Route::get('/products/template', [ProductController::class, 'template']);
     Route::resource('products', ProductController::class);
     Route::resource('suppliers', SupplierController::class);
     Route::resource('purchases', PurchaseController::class);
+
 });
 
 Route::get('/kasir', Kasir::class)->middleware('auth');

@@ -1,12 +1,49 @@
 <x-app-layout>
     <div class="p-6">
+
         <h2 class="text-xl font-bold mb-4">Data Produk</h2>
 
-        <a href="/products/create" class="bg-blue-500 text-white px-4 py-2 rounded">
-            + Tambah Produk
-        </a>
+        <!-- ALERT -->
+        @if(session('success'))
+        <div class="bg-green-500 text-white p-2 mb-2 rounded">
+            {{ session('success') }}
+        </div>
+        @endif
 
-        <table class="w-full mt-4 border">
+        @if(session('error'))
+        <div class="bg-red-500 text-white p-2 mb-2 rounded">
+            {{ session('error') }}
+        </div>
+        @endif
+
+        <!-- ACTION -->
+        <div class="flex gap-2 mb-4">
+            <a href="/products/create" class="bg-blue-500 text-white px-4 py-2 rounded">
+                + Tambah Produk
+            </a>
+
+            <a href="/products/export" class="bg-indigo-500 text-white px-4 py-2 rounded">
+                Export
+            </a>
+
+            <a href="/products/template" class="bg-gray-500 text-white px-4 py-2 rounded">
+                Template
+            </a>
+        </div>
+
+        <!-- IMPORT -->
+        <form action="/products/import" method="POST" enctype="multipart/form-data" class="mb-4 flex gap-2">
+            @csrf
+
+            <input type="file" name="file" class="border p-2">
+
+            <button class="bg-green-500 text-white px-4 py-2 rounded">
+                Import Excel
+            </button>
+        </form>
+
+        <!-- TABLE -->
+        <table class="w-full border">
             <tr class="bg-gray-100">
                 <th class="p-2">Kode</th>
                 <th class="p-2">Nama</th>
@@ -35,5 +72,6 @@
             </tr>
             @endforeach
         </table>
+
     </div>
 </x-app-layout>
